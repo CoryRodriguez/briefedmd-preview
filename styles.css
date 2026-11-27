@@ -397,3 +397,204 @@ html.rm .room-pin{height:auto;min-height:100vh}
 
 /* 11-27 CT team lead: concept-preview disclaimer was 12.5px on phone (visible with reduced motion) -> 13px */
 @media (max-width: 600px) { .stage-note { font-size: 13px; } }
+
+/* =========== v14 desktop polish: one container, one grid, one rhythm (desktop only) =========== */
+@media (min-width:901px){
+  :root{
+    --content:1200px;
+    --edge:max(48px, calc((100vw - var(--content)) / 2));
+    --colgap:64px;
+    --split:minmax(0,5fr) minmax(0,7fr);
+    --sec:112px;
+  }
+  .wrap{max-width:none;margin:0;padding-left:var(--edge);padding-right:var(--edge)}
+  .nav{padding-left:var(--edge);padding-right:var(--edge)}
+  .nav-links{gap:clamp(18px,2vw,28px)}
+  /* hero on the shared grid */
+  .hero-pin{grid-template-columns:var(--split);column-gap:var(--colgap);gap:var(--colgap);padding-left:var(--edge);padding-right:var(--edge)}
+  .hero-copy{max-width:none}
+  .hero h1{font-size:clamp(40px,4vw,58px)}
+  .lede{max-width:none}
+  .stage-note{right:var(--edge)}
+  /* one section rhythm */
+  .sources,.review,.questions,.rules{padding:var(--sec) 0}
+  .cta{padding:var(--sec) 0 calc(var(--sec) + 16px)}
+  .foot{padding:40px 0}
+  .sec-head h2,.rules-h{font-size:clamp(34px,3.3vw,50px)}
+  .sec-head h2{max-width:none}
+  .sec-head p{max-width:none}
+  /* sources: text + brief on the left column, the source page on the right column */
+  .sources .wrap{position:relative;display:grid;grid-template-columns:var(--split);column-gap:var(--colgap);grid-template-rows:auto auto 1fr;align-items:start}
+  .sources .sec-head{grid-column:1;grid-row:1}
+  .style-switch{grid-column:1;grid-row:2;margin:32px 0 24px}
+  .trace{display:contents}
+  .brief-lg{grid-column:1;grid-row:3;padding:34px 34px 28px}
+  .brief-lg .b-name{font-size:29px}
+  .brief-lg .b-line{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k t" "v t";row-gap:2px;column-gap:16px;font-size:17px;padding:12px 10px}
+  .brief-lg .b-k{grid-area:k;font-size:14.5px}
+  .brief-lg .b-v{grid-area:v}
+  .brief-lg .b-line .tag{grid-area:t}
+  .prose{font-size:18px}
+  .source{grid-column:2;grid-row:1 / span 3;align-self:start;top:112px}
+  .source-sheet{min-height:600px;padding:40px 44px;transform:none}
+  .thread{inset:0}
+  /* review + questions: same split, same gap */
+  .review-grid,.q-grid{grid-template-columns:var(--split);column-gap:var(--colgap);gap:var(--colgap)}
+  .review .sec-head,.questions .sec-head{position:sticky;top:120px}
+  /* room on the grid: copy on the left column, door flush to the right edge */
+  .room-pin{grid-template-columns:var(--split);column-gap:var(--colgap);padding-left:var(--edge);padding-right:var(--edge)}
+  .room-copy{max-width:none}
+  .room-copy p:last-child{max-width:none}
+  .door{justify-self:end;width:min(420px,100%)}
+  /* rules: heading on the left column, the signed sheet on the right column */
+  .rules .wrap{display:grid;grid-template-columns:var(--split);column-gap:var(--colgap);align-items:start}
+  .rules-h{position:sticky;top:120px}
+  .rules-sheet{margin-top:0;grid-template-columns:minmax(0,1fr);gap:0;padding:12px 48px 40px}
+  .rule{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:32px;padding:30px 0;border-bottom:1px solid var(--line)}
+  .rule p{margin-top:2px}
+  .signline{margin-top:32px}
+  /* demo centers inside the container */
+  .cta-inner{max-width:none}
+  .cta p{max-width:34em}
+  /* footer spans the container: logo on the left edge, email on the right edge */
+  .foot-inner{gap:32px}
+  .foot-inner p{flex:1}
+}
+@media (min-width:901px) and (max-width:1180px){
+  :root{--colgap:48px}
+  .hero-pin{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .sources .wrap,.review-grid,.q-grid,.room-pin,.rules .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .rule{grid-template-columns:minmax(0,1fr)}
+}
+
+/* =========== v14 desktop scrolling: text scrolls, the visual is sticky and plays on its own clock =========== */
+@media (min-width:901px){
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-stopped{overflow:clip}
+  [id]{scroll-margin-top:76px}
+  .hero-pin{height:auto;min-height:0;overflow:clip;align-items:start;padding-top:76px;padding-bottom:0;background:var(--surface)}
+  .hero-pin::after{display:none}
+  .hero-copy{justify-content:flex-start;padding:clamp(48px,13vh,150px) 0 40vh}
+  .stage{position:sticky;top:76px;height:calc(100vh - 76px);height:calc(100svh - 76px);align-self:start;
+    background:radial-gradient(closest-side at 50% 52%, #fff 0%, rgba(255,255,255,.6) 55%, rgba(255,255,255,0) 100%)}
+  .stage::before{content:"";position:absolute;inset:-12% -40% -12% -30%;z-index:80;pointer-events:none;
+    background:repeating-linear-gradient(104deg,rgba(11,47,74,0) 0 46px,rgba(11,47,74,.075) 46px 92px);filter:blur(10px);mix-blend-mode:multiply;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 25%,#000 75%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 25%,#000 75%,transparent 100%);transform:rotate(-4deg)}
+  .stage .stage-note{position:absolute;right:0;bottom:18px;z-index:90}
+  .steps{position:relative;min-height:0;margin-top:44px}
+  .step{position:relative;inset:auto;opacity:.3;visibility:visible;transition:opacity .45s cubic-bezier(.23,1,.32,1)}
+  .step+.step{margin-top:44vh}
+  .step.is-on{opacity:1}
+  .step .step-n{transition:color .45s ease}
+  .step:not(.is-on) .step-n{color:var(--muted)}
+  .room-photo{inset:0}
+}
+@media (min-width:901px){
+  .step{flex-direction:column;align-items:flex-start;gap:8px}
+  .step-n{font-size:clamp(56px,5vw,76px);min-width:0}
+  .step-t{font-size:21px;max-width:19em;line-height:1.45}
+  html.rm .step-n{font-size:40px}
+  html.rm .step-t{font-size:18px}
+}
+
+/* =========== v15: lighter desk (3 options via ?desk=1|2|3, default 3) + white paper + source caption spacing =========== */
+html[data-desk="1"]{--deskbg:#FCFDFE}
+html[data-desk="2"]{--deskbg:#F4F7F9}
+html[data-desk="3"]{--deskbg:#FAFBFD}
+html[data-desk] .hero-pin{background:var(--deskbg)}
+html[data-desk] .stage{background:none}
+html[data-desk="1"] .hero-pin::after,html[data-desk="1"] .stage::before,
+html[data-desk="2"] .hero-pin::after,html[data-desk="2"] .stage::before{content:none}
+html[data-desk="3"] .hero-pin::after,html[data-desk="3"] .stage::before{background:repeating-linear-gradient(104deg,rgba(11,47,74,0) 0 46px,rgba(11,47,74,.03) 46px 92px)}
+/* paper reads white: hairline edge + soft shadow, grain kept faint */
+.sheet,.source-sheet{background:#fff;filter:none;
+  box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(11,47,74,.06),0 14px 30px -14px rgba(11,47,74,.24)}
+.sheet::after,.snip-scan::after{opacity:.07}
+.source-sheet::after{opacity:.045}
+.sheet .fx,.source-sheet .fx,.sheet .org,.source-sheet .org{color:#5B6C7D}
+.sheet,.source-sheet{color:#22364A}
+.snip-scan{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.scan-faint span{color:#63768A}
+.brief{box-shadow:0 0 0 1px rgba(216,224,232,.85),0 1px 1px rgba(11,47,74,.06),0 3px 8px rgba(11,47,74,.05),0 30px 60px -26px rgba(11,47,74,.32)}
+.holder-page{box-shadow:0 0 0 1px var(--line),0 6px 14px -6px rgba(11,47,74,.35)}
+/* source page caption: one block that belongs to the page */
+.source-cap{display:block;margin-bottom:12px}
+.source-cap #sourceTitle{display:block;font-size:17px;font-weight:600;color:var(--ink);line-height:1.3}
+.source-cap .source-p{display:block;margin-top:2px;font-size:15px;font-weight:500;color:var(--muted);line-height:1.4}
+@media (max-width:900px){
+  .source{margin:36px 0 16px}
+  .brief-lg .source{margin:14px 0 18px}
+  .source-cap{margin-bottom:10px}
+}
+/* step numbers on the light desk: a teal shade (#1E7774) so they clear 4.5:1 on every desk tone */
+.hero .step-n{color:#1E7774}
+@media (min-width:901px){ .hero .step:not(.is-on) .step-n{color:var(--muted)} }
+
+/* =========== v16: color encodes role. Raw records = gray fax paper; BriefedMD output = crisp white =========== */
+:root{--fax:#E9EDF0;--fax-ink:#22364A;--fax-meta:#4B5F73;--mark-bg:#CFE8E5;
+  --out-shadow:0 0 0 1px rgba(216,224,232,.75),0 2px 4px rgba(11,47,74,.07),0 22px 44px -20px rgba(11,47,74,.36)}
+/* sections sit on the cool surface so white panels read as output */
+.sources,.questions,.cta{background:var(--surface)}
+/* RAW RECORDS: gray fax paper with grain */
+.sheet,.source-sheet{background:var(--fax);color:var(--fax-ink);
+  box-shadow:0 0 0 1px rgba(11,47,74,.07),0 1px 2px rgba(11,47,74,.08),0 12px 26px -14px rgba(11,47,74,.28)}
+.sheet::after,.source-sheet::after{opacity:.25}
+.sheet .fx,.source-sheet .fx,.sheet .org,.source-sheet .org{color:var(--fax-meta)}
+.sheet .fx,.source-sheet .fx{border-bottom-color:rgba(11,47,74,.12)}
+.bars i{background:rgba(11,47,74,.12)}
+.sheet td,.source-sheet td{border-bottom-color:rgba(11,47,74,.12)}
+.mark{background:var(--mark-bg);box-shadow:0 0 0 2px var(--teal)}
+.mark.amber{background:var(--amber-tint);box-shadow:0 0 0 2px var(--amber)}
+.snip-scan{background:var(--fax);box-shadow:inset 0 0 0 1px rgba(11,47,74,.08)}
+.snip-scan::after{opacity:.25}
+.scan-faint span{color:var(--fax-meta);filter:blur(.55px)}
+/* BRIEFEDMD OUTPUT: crisp white, straight edges, stronger lift */
+.brief{background:#fff;box-shadow:var(--out-shadow)}
+.snip{background:#fff;border-radius:8px;box-shadow:var(--out-shadow)}
+.snip.is-done{background:#fff;box-shadow:0 0 0 1.5px rgba(29,106,59,.45),0 2px 4px rgba(11,47,74,.07),0 22px 44px -20px rgba(11,47,74,.3)}
+.qform{background:#fff;border-radius:8px;box-shadow:var(--out-shadow)}
+.rules-sheet{background:#fff;border-radius:3px;box-shadow:var(--out-shadow)}
+.holder-page{background:#fff;box-shadow:0 0 0 1px rgba(216,224,232,.8),0 8px 18px -6px rgba(11,47,74,.4)}
+/* desktop: inactive hero steps stay readable */
+@media (min-width:901px){ .step{opacity:.55} .step.is-on{opacity:1} }
+/* teal is reserved for "has a source page": hero step numbers, room time, footer link and hovers move off teal */
+.hero .step-n{color:var(--ink)}
+@media (min-width:901px){ .hero .step:not(.is-on) .step-n{color:var(--muted)} }
+.room-time{color:#c9d6e2}
+.foot a{color:#dfe8f0}
+.nav-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.link-quiet:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline-color:var(--ink)}
+.snip-fix input:focus{border-color:var(--ink)}
+
+/* =========== v17: pure white page; gray raw records stand out; white output lifted by hairline + layered shadow =========== */
+:root{--out-shadow:0 0 0 1px #D8E0E8,0 1px 2px rgba(11,47,74,.06),0 6px 14px -6px rgba(11,47,74,.12),0 28px 56px -24px rgba(11,47,74,.34);--rule-inset:var(--gut)}
+@media (min-width:901px){ :root{--rule-inset:var(--edge)} }
+body{background:#fff}
+.nav{background:rgba(255,255,255,.9)}
+.nav.is-scrolled{border-bottom-color:var(--line)}
+html[data-desk="3"]{--deskbg:#FFFFFF}
+html[data-desk="3"] .hero-pin::after,html[data-desk="3"] .stage::before{background:repeating-linear-gradient(104deg,rgba(11,47,74,0) 0 46px,rgba(11,47,74,.014) 46px 92px)}
+.sources,.review,.questions,.rules,.cta{background:#fff}
+/* consecutive white sections are separated by a hairline inside the container, not a tint */
+.sources,.review,.questions,.cta{position:relative}
+.sources::before,.review::before,.questions::before,.cta::before{content:"";position:absolute;top:0;left:var(--rule-inset);right:var(--rule-inset);height:1px;background:var(--line)}
+/* output objects: crisp white, hairline edge, layered lift */
+.brief,.snip,.qform,.rules-sheet{background:#fff;box-shadow:var(--out-shadow)}
+.snip.is-done{box-shadow:0 0 0 1.5px rgba(29,106,59,.5),0 1px 2px rgba(11,47,74,.06),0 6px 14px -6px rgba(11,47,74,.12),0 28px 56px -24px rgba(11,47,74,.3)}
+.holder-page{box-shadow:0 0 0 1px #D8E0E8,0 8px 18px -6px rgba(11,47,74,.4)}
+.seg{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.seg.is-on{background:var(--ink);box-shadow:none}
+/* small teal text (page tags, chip page refs, holder refs) uses a teal shade so it clears 4.5:1 on its tint */
+:root{--teal-text:#1B6B68}
+.tag:not(.amber):not(.req),.chip:not(.amber) .pg,.hp-line i{color:var(--teal-text)}
+.prose .tag.is-active{background:var(--teal-text);color:#fff}
+@media (max-width:900px){ .prose .tag.is-active{background:none !important} .prose .tag.is-active::before{background:var(--teal-text)} }
+
+/* v18a lighter fax paper (owner reference: sheets ~#EFF1F4 rendered). Snippets keep a hairline so they read as paper on white cards. */
+:root{--fax:#F9FAFB}
+.sheet::after,.source-sheet::after,.snip-scan::after{opacity:.15}
+.snip-scan{box-shadow:inset 0 0 0 1px #D8E0E8}
+
+/* v19a (owner DevTools edit 11-27): fax paper = white; grain (.15) + hairline + shadow keep it reading as paper */
+:root{--fax:#FFFFFF}

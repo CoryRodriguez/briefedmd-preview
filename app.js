@@ -144,6 +144,21 @@
   var STEP_T = [0, 1.2, 2.2, 3.0];
   var heroTL = null, heroST = null, stepIdx = 0;
 
+  var heroLabels = null, heroDesk = false, heroPlay = null;
+  function deskActiveStep() {
+    var line = window.innerHeight * .6, k = 0;
+    steps.forEach(function (s, j) { if (s.getBoundingClientRect().top < line) k = j; });
+    return k;
+  }
+  function deskUpdate() {
+    if (!heroDesk || !heroTL) return;
+    var k = deskActiveStep();
+    if (k === stepIdx) return;
+    setStep(k);
+    var target = heroLabels[k], d = Math.abs(heroTL.time() - target);
+    if (heroPlay) heroPlay.kill();
+    heroPlay = heroTL.tweenTo(target, { duration: Math.min(1.2, Math.max(.6, d * .4)), ease: "power2.out" });
+  }
   function setStep(i) {
     if (i === stepIdx) return;
     stepIdx = i;
@@ -155,11 +170,16 @@
   function placeCaptions() {
     var st = document.getElementById("stage");
     if (isPhone() && !RM) { if (stepsEl.parentNode !== st) { st.appendChild(stepsEl); st.appendChild(noteEl); } }
-    else if (stepsEl.parentNode !== stepsHome) { stepsHome.appendChild(stepsEl); noteHome.appendChild(noteEl); }
+    else {
+      if (stepsEl.parentNode !== stepsHome) stepsHome.appendChild(stepsEl);
+      if (!isPhone() && !RM) { if (noteEl.parentNode !== st) st.appendChild(noteEl); }
+      else if (noteEl.parentNode !== noteHome) noteHome.appendChild(noteEl);
+    }
   }
   function buildHero() {
     placeCaptions();
     if (heroST) { heroST.kill(); heroST = null; }
+    if (heroPlay) { heroPlay.kill(); heroPlay = null; }
     if (heroTL) { heroTL.kill(); heroTL = null; }
     var W = stageInner.offsetWidth, H = stageInner.offsetHeight;
     var phone = isPhone();
@@ -175,7 +195,7 @@
       gsap.set(el, { x: p[0] * W, y: p[1] * H, rotation: p[2], scale: s, zIndex: 20 - i, opacity: 1 });
     });
     chips.forEach(function (c, i) { gsap.set(c, { x: stackX, y: 0, yPercent: -50, scale: .6, opacity: 0, zIndex: 40 }); });
-    gsap.set(mini, { x: phone ? 0 : W * .12, y: 40, yPercent: -50, scale: bs * .94, opacity: 0, zIndex: 60 });
+    gsap.set(mini, { x: phone ? 0 : W / 2 - 230 * bs - 2, y: 40, yPercent: -50, scale: bs * .94, opacity: 0, zIndex: 60 });
     gsap.set(miniLines, { opacity: 0 });
 
     var tl = gsap.timeline({ paused: true, defaults: { ease: "power2.inOut" } });
@@ -226,6 +246,14 @@
     var total = tl.duration();
 
     if (RM) { tl.progress(1); setStep(3); return; }
+    if (!phone) {
+      heroLabels = [0, 2.3, 2.85, total];
+      heroDesk = true; heroPlay = null;
+      var a0 = deskActiveStep();
+      stepIdx = -1; setStep(a0); tl.time(heroLabels[a0]);
+      return;
+    }
+    heroDesk = false;
     heroST = ScrollTrigger.create({
       trigger: phone ? "#stage" : ".hero", pin: phone ? "#stage" : ".hero-pin", start: "top top", end: phone ? "+=160%" : "+=260%",
       scrub: .6, animation: tl,
@@ -287,7 +315,7 @@
     var from = styleMode === "lines" ? briefLg.querySelector('.b-line[data-i="' + active + '"] .tag') : briefLg.querySelector('.prose .tag[data-i="' + active + '"]');
     var to = sheetEl.querySelector(".mark") || sheetEl.querySelector("h4");
     if (!from || !to) return;
-    var r = trace.getBoundingClientRect(), a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    var r = thread.getBoundingClientRect(), a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
     var x1 = a.right - r.left + 6, y1 = a.top + a.height / 2 - r.top;
     if (styleMode !== "lines") x1 = briefLg.getBoundingClientRect().right - r.left + 6;
     var x2 = b.left - r.left - 8, y2 = b.top + Math.min(b.height / 2, 22) - r.top;
@@ -326,7 +354,7 @@
     b.addEventListener("click", function () {
       var key = b.getAttribute("data-src");
       var idx = LINES.findIndex(function (l) { return l.src === key; });
-      document.getElementById("sources").scrollIntoView({ behavior: RM ? "auto" : "smooth" });
+      if (lenis) scrollToTarget(document.getElementById("sources")); else document.getElementById("sources").scrollIntoView({ behavior: RM ? "auto" : "smooth" });
       showSource(idx, true);
     });
   });
@@ -372,13 +400,30 @@
   holderPage.innerHTML = '<div class="hp-name">Maria Delgado, 58</div>' + LINES.slice(0, 7).map(function (l) {
     return '<div class="hp-line"><span>' + l.k + "</span><i>" + (l.tag ? "p. 212" : "p. " + SRC[l.src].page) + "</i></div>";
   }).join("");
-  var roomST = null;
+  var roomST = null, roomDesk = null, roomOn = false;
+  var roomCopy = document.querySelector(".room-copy");
+  function roomActive() { return roomCopy.getBoundingClientRect().top < window.innerHeight * .6; }
+  function roomUpdate() {
+    if (!roomDesk) return;
+    var on = roomActive();
+    if (on === roomOn) return;
+    roomOn = on;
+    if (on) roomDesk.timeScale(1).play(); else roomDesk.timeScale(1.6).reverse();
+  }
   function buildRoom() {
     if (roomST) { roomST.kill(); roomST = null; }
+    if (roomDesk) { roomDesk.kill(); roomDesk = null; }
     gsap.set(holderPage, { clearProps: "transform,opacity" });
     if (RM) return;
     var tl = gsap.timeline({ paused: true });
     var ph = isPhone();
+    if (!ph) {
+      roomDesk = gsap.timeline({ paused: true });
+      roomDesk.fromTo(holderPage, { y: -window.innerHeight * .7, rotation: -3, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 1, ease: "power3.out" });
+      roomOn = roomActive(); roomDesk.progress(roomOn ? 1 : 0);
+      return;
+    }
+    roomDesk = null;
     tl.fromTo(holderPage, ph ? { y: -120, rotation: -2, opacity: 1 } : { y: -window.innerHeight * .7, rotation: -3, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 1, ease: "power2.out" }, .15)
       .fromTo(".room-photo", { y: -30 }, { y: 30, duration: 1.4, ease: "none" }, 0);
     roomST = ScrollTrigger.create({ trigger: ".room", pin: ".room-pin", start: "top top", end: ph ? "+=45%" : "+=110%", scrub: .5, animation: tl });
@@ -391,12 +436,46 @@
   renderBrief();
   showSource(0, false);
 
+  var lenis = null;
+  function startLenis() {
+    var coarse = window.matchMedia("(pointer: coarse)").matches;
+    if (RM || coarse || isPhone() || typeof Lenis === "undefined" || lenis) return;
+    lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(function (t) { if (lenis) lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+  function scrollToTarget(el) {
+    if (lenis) lenis.scrollTo(el, { offset: -76, duration: 1.1 });
+    else el.scrollIntoView({ behavior: RM ? "auto" : "smooth" });
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a || !lenis) return;
+    var id = a.getAttribute("href").slice(1), el = id && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    scrollToTarget(id === "top" ? document.body : el);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!lenis || e.defaultPrevented || e.target.closest("input,textarea,select,[contenteditable]")) return;
+    if (e.key === "Home") { e.preventDefault(); lenis.scrollTo(0, { duration: 1.1 }); }
+    else if (e.key === "End") { e.preventDefault(); lenis.scrollTo(document.documentElement.scrollHeight - window.innerHeight, { duration: 1.1 }); }
+  });
+  var deskRaf = 0;
+  window.addEventListener("scroll", function () {
+    if (deskRaf) return;
+    deskRaf = requestAnimationFrame(function () { deskRaf = 0; deskUpdate(); roomUpdate(); });
+  }, { passive: true });
+  window.BMD = { hero: function () { return heroTL ? +heroTL.time().toFixed(3) : null; }, labels: function () { return heroLabels; },
+    step: function () { return stepIdx; }, room: function () { return roomDesk ? +roomDesk.progress().toFixed(3) : null; } };
   function boot() {
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
     buildHero();
     buildRoom();
     ScrollTrigger.refresh();
+    startLenis();
     if (!RM && window.scrollY < 10) {
       // one orchestrated load moment: the packet lands on the desk
       var items = sheets.slice().reverse();
@@ -412,7 +491,7 @@
     if (window.innerWidth === lastW) return; // iOS toolbar show/hide changes height only: keep pinned scenes still
     lastW = window.innerWidth;
     clearTimeout(rT);
-    rT = setTimeout(function () { buildHero(); buildRoom(); ScrollTrigger.refresh(); showSource(active, false); }, 180);
+    rT = setTimeout(function () { if (lenis && isPhone()) { lenis.destroy(); lenis = null; } buildHero(); buildRoom(); ScrollTrigger.refresh(); showSource(active, false); }, 180);
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot); else window.addEventListener("load", boot);
 })();
