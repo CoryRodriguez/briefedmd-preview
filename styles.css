@@ -598,3 +598,189 @@ html[data-desk="3"] .hero-pin::after,html[data-desk="3"] .stage::before{backgrou
 
 /* v19a (owner DevTools edit 11-27): fax paper = white; grain (.15) + hairline + shadow keep it reading as paper */
 :root{--fax:#FFFFFF}
+
+/* =========== v20: "Oncology note" view (same sourced facts, consult-note structure) =========== */
+.seg-note{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.seg-note svg{flex:none}
+.seg-note.is-on{color:#fff;box-shadow:none}
+.note{padding-top:4px}
+.n-sec{margin-top:18px}
+.n-sec:first-child{margin-top:10px}
+.n-h{font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.3;color:var(--ink);margin:0;padding:0 0 6px;border-bottom:1px solid var(--line)}
+.note .b-line{border-bottom:1px solid #edf1f5}
+.note .n-miss .b-v{color:var(--amber)}
+.n-doc{margin:10px 0 2px;min-height:54px;display:flex;align-items:center;padding:12px 14px;border:1.5px dashed #AFBDCA;border-radius:4px;color:var(--muted);font-size:15px;line-height:1.4}
+.source-sheet .faint{color:var(--fax-meta);filter:blur(.5px)}
+.mark.dim{background:transparent;box-shadow:0 0 0 1px rgba(34,131,128,.35)}
+.mark.amber.dim{box-shadow:0 0 0 1px rgba(138,79,0,.3)}
+@media (max-width:900px){
+  .n-h{font-size:17px}
+  .n-doc{font-size:15px}
+  .style-switch{row-gap:10px}
+}
+
+/* =========== v21: switch on one row on desktop (label above), Oncology note first and selected =========== */
+@media (min-width:901px){
+  .style-switch{flex-wrap:wrap;gap:8px}
+  .style-label{flex-basis:100%;margin:0 0 2px}
+  .seg{font-size:15.5px;padding:10px 16px}
+  .seg-note{padding:10px 18px}
+}
+
+/* =========== v22: homepage short sample + spider web of sources; note.html holds the full note =========== */
+.sample .wrap{display:block}
+.sample .sec-head{max-width:46em}
+.web{position:relative;margin-top:40px}
+.web-note .btn-full{display:flex;width:100%;margin-top:20px;min-height:52px;font-size:17px}
+.web-threads{display:none}
+.wsheet{position:relative;background:var(--fax);color:var(--fax-ink);padding:18px 22px 14px;border-radius:2px;font-size:13.5px;line-height:1.5;
+  box-shadow:0 0 0 1px rgba(11,47,74,.07),0 1px 2px rgba(11,47,74,.08),0 12px 26px -14px rgba(11,47,74,.28);transform:rotate(var(--tilt,0deg))}
+.wsheet::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.15;pointer-events:none}
+.wsheet .fx{display:flex;justify-content:space-between;font-size:12px;color:var(--fax-meta);border-bottom:1px solid rgba(11,47,74,.12);padding-bottom:6px;margin-bottom:10px}
+.wsheet h4{font-family:var(--serif);font-weight:600;font-size:15.5px;color:#22364a;margin:0 0 2px}
+.wsheet .org{font-size:12.5px;color:var(--fax-meta);margin-bottom:8px}
+.wsheet .row{margin:0 0 5px}
+.wsheet .row b{font-weight:600;color:#1d3044}
+.wsheet table{border-collapse:collapse;width:100%}
+.wsheet td{border-bottom:1px solid rgba(11,47,74,.12);padding:3px 2px}
+.wsheet .bars{margin-top:8px}
+.wsheet .bars i:nth-child(n+3){display:none}
+.wsheet .veil{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:2;transition:opacity .6s cubic-bezier(.23,1,.32,1)}
+.wsheet.back .veil{opacity:.5}
+.web-t{fill:none;stroke:var(--teal);stroke-width:1.6;stroke-linecap:round;opacity:.85;stroke-dashoffset:var(--L,2000);
+  transition:stroke-dashoffset .8s cubic-bezier(.23,1,.32,1) var(--d,0ms),opacity .2s ease,stroke-width .2s ease}
+.web-g.on .web-t{stroke-dashoffset:0}
+.web-g:not(.on) .web-t{transition-delay:0s;transition-duration:.45s}
+.web-a,.web-b{fill:var(--teal);opacity:0;transition:opacity .3s ease var(--d,0ms)}
+.web-g.on .web-a{opacity:1}
+.web-g.on .web-b{opacity:1;transition-delay:calc(var(--d,0ms) + .55s)}
+.web-g:not(.on) .web-a,.web-g:not(.on) .web-b{transition-delay:0s}
+.web-g.hot .web-t{stroke-width:2.6;opacity:1}
+.sample #sourcePanel{display:none}
+@media (min-width:901px){
+  .web{display:grid;grid-template-columns:var(--split);column-gap:var(--colgap);align-items:start}
+  .web-note{grid-column:1}
+  .web-pages{grid-column:2;display:flex;flex-direction:column;padding-top:26px}
+  .wsheet+.wsheet{margin-top:-8px}
+  .wsheet:nth-child(odd){margin-right:36px}
+  .wsheet:nth-child(even){margin-left:36px}
+  .web-threads{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+}
+@media (max-width:900px){
+  .web-pages{display:none}
+  .sample #sourcePanel.is-open{display:block}
+  .web-note .btn-full{margin-top:16px}
+}
+.note-page .back{margin:0 0 14px}
+.note-page .back a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:6px;text-decoration-thickness:2px}
+.note-h1{font-size:clamp(32px,3.3vw,50px);line-height:1.08}
+.note-page{padding-top:140px}
+
+/* =========== v22 performance: no live blur behind the nav, no blend modes on scrolling layers =========== */
+.nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.97)}
+.hero-pin::after,.stage::before{filter:none;mix-blend-mode:normal}
+html[data-desk="3"] .hero-pin::after,html[data-desk="3"] .stage::before{background:repeating-linear-gradient(104deg,rgba(11,47,74,0) 0,rgba(11,47,74,.014) 23px,rgba(11,47,74,.014) 69px,rgba(11,47,74,0) 92px)}
+.sheet::after,.source-sheet::after,.snip-scan::after{mix-blend-mode:normal}
+.wsheet .mark.unused{background:transparent;box-shadow:none}
+@media (min-width:901px){
+  .web-pages{align-self:center;padding-top:0}
+  .sample .brief-lg .b-line.is-active{background:transparent}
+  .sample .brief-lg .b-line:hover{background:var(--surface)}
+}
+
+/* =========== v23 fix round (motion + perf reviews) =========== */
+/* grain: a 2.6 KB PNG tile instead of a live feTurbulence filter */
+:root{--grain:url("assets/grain.png")}
+/* the invisible window-light overlays are gone (hero) */
+.hero-pin::after,.stage::before{content:none !important}
+/* fewer composited layers: GSAP promotes only while tweening */
+.sheet,.chip,.brief-mini,.holder-page{will-change:auto}
+@media (min-width:901px){ .room-photo{will-change:auto} }
+/* hero intro drop uses the translate property (no layout) */
+.sheet{translate:0 var(--drop,0px)}
+/* note.html: the source page sits on its own layer; connector is a viewport-sized fixed svg */
+.source-sheet{will-change:transform,opacity}
+@media (min-width:901px){
+  .note-page .thread,.sources:not(.sample) .thread{position:fixed;inset:0;width:100vw;height:100vh;z-index:3}
+}
+@media (max-width:900px){ [id]{scroll-margin-top:64px} }
+/* spider web threads: duration by length, easeOutCubic, 0/70/120 stagger; quick exit; old threads step back */
+.web-t{stroke-dashoffset:var(--L,2000);opacity:.85;
+  transition:stroke-dashoffset var(--dur,.7s) cubic-bezier(.33,1,.68,1) var(--d,0ms),opacity .6s cubic-bezier(.23,1,.32,1),stroke-width .2s ease}
+.web-g:not(.on) .web-t{transition:stroke-dashoffset .3s cubic-bezier(.23,1,.32,1) 0s,opacity .3s ease}
+.web-g.on.dim .web-t{opacity:.3}
+.web-a{opacity:0;transition:opacity .12s linear var(--d,0ms)}
+.web-b{opacity:0;transform:scale(.5);transform-box:fill-box;transform-origin:center;
+  transition:opacity .16s cubic-bezier(.23,1,.32,1) calc(var(--d,0ms) + var(--dur,.7s) * .35),transform .16s cubic-bezier(.23,1,.32,1) calc(var(--d,0ms) + var(--dur,.7s) * .35)}
+.web-g.on .web-a{opacity:1}
+.web-g.on .web-b{opacity:1;transform:scale(1)}
+.web-g.on.dim .web-a,.web-g.on.dim .web-b{opacity:.3;transition:opacity .6s cubic-bezier(.23,1,.32,1),transform .16s ease}
+.web-g:not(.on) .web-a,.web-g:not(.on) .web-b{transition:opacity .2s ease 0s,transform .2s ease 0s}
+.web-g.hot .web-t{stroke-width:1.6}
+@media (hover:hover) and (pointer:fine){ html:not(.is-scrolling) .web-g.hot .web-t{stroke-width:2.6;opacity:1} }
+/* phone: the inline source page opens with a height transition instead of popping in */
+@media (max-width:900px){
+  .source{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s cubic-bezier(.23,1,.32,1)}
+  .source.is-open{grid-template-rows:1fr}
+  .source .src-in{overflow:hidden;min-height:0}
+  .sample #sourcePanel,.sample #sourcePanel.is-open{display:grid}
+}
+@media (max-width:900px){
+  .source,.brief-lg .source{margin:0 !important}
+  .source .src-in{padding:28px 0 16px}
+  .brief-lg .source .src-in{padding:12px 0 16px}
+}
+
+/* =========== v24 final polish =========== */
+/* perf: hero heap sheets, chips and the hero brief keep their own layers (v23a re-rastered all 12 on every hero step) */
+.sheet,.chip,.brief-mini{will-change:transform}
+/* N1: dim applies before draw, so a late thread draws once, quietly */
+.web-g.dim .web-t{opacity:.3}
+.web-g.on.dim .web-a,.web-g.on.dim .web-b{opacity:.3}
+.web-g.instant .web-t,.web-g.instant .web-a,.web-g.instant .web-b{transition:none !important}
+.web-g.fresh .web-t{transition:stroke-dashoffset var(--dur,.7s) cubic-bezier(.33,1,.68,1) var(--d,0ms),opacity 0s,stroke-width .2s ease}
+
+/* =========== v25: phone source excerpt (one highlight, caption, teal bracket), hero without CTAs =========== */
+.full-btn{display:none}
+@media (max-width:900px){
+  /* only the tapped passage is highlighted; it wraps cleanly */
+  .source-sheet .mark,.source-sheet .mark.dim,.source-sheet .mark.amber{background:none;box-shadow:none;padding:0;margin:0;border-radius:0}
+  .source-sheet .mark.hit{background:var(--mark-bg);border-radius:3px;padding:2px 4px;margin:0 -4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .source-sheet .mark.amber.hit{background:var(--amber-tint)}
+  .source-sheet div.mark.hit{display:block;padding:6px 8px;margin:2px -8px}
+  .source-sheet .row{line-height:1.75}
+  /* excerpt: the passage plus a line of context on each side */
+  .source-sheet.excerpt > :not(.fx):not(h4):not(.org):not(.ctx):not(.full-btn){display:none}
+  .source-sheet.excerpt{min-height:0}
+  .source-sheet{padding:18px 18px 14px}
+  .full-btn{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0;border:0;background:none;color:var(--ink);font-weight:600;font-size:15px;
+    text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;text-decoration-thickness:2px}
+  /* the tapped line and its page share a teal rule on the left: one bracket */
+  .brief-lg .b-line.is-active{background:var(--teal-tint);box-shadow:inset 3px 0 0 var(--teal)}
+  .source .src-in{border-left:3px solid var(--teal);padding-left:12px !important}
+  .source.amber .src-in{border-left-color:var(--amber)}
+  .brief-lg .source .src-in{margin-left:-8px}
+  .source-cap #sourceTitle{font-size:16px}
+  .source-cap .source-p{font-size:14px}
+}
+/* hero without the CTA row: keep the copy balanced */
+@media (min-width:901px){ .hero .steps{margin-top:48px} }
+@media (max-width:900px){ .lede{margin-top:16px} .stage{margin-top:-40px} }
+
+/* =========== v26: "See it in action" under the intro; 212 starts the scroll story =========== */
+.hero-actions{margin-top:30px}
+.btn-see svg{margin-left:2px;transition:transform .2s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){ .btn-see:hover svg{transform:translateY(2px)} }
+@media (min-width:901px){
+  .hero-copy{padding-top:0}
+  .hero-intro{min-height:calc(100vh - 76px);min-height:calc(100svh - 76px);display:flex;flex-direction:column;justify-content:center;padding-bottom:48px}
+  .hero .steps{margin-top:6vh}
+  html.rm .hero-intro{min-height:0;padding:clamp(48px,10vh,120px) 0 24px}
+}
+@media (max-width:900px){
+  .hero-actions{margin-top:22px}
+  .stage{margin-top:-16px}
+}
+@media (max-width:900px){
+  .brief-mini{width:min(404px,calc(100vw - 36px));margin-left:calc(min(404px,calc(100vw - 36px)) / -2)}
+}

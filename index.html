@@ -35,11 +35,10 @@
 <section class="hero" id="top" aria-label="From a faxed packet to one page">
   <div class="hero-pin">
     <div class="hero-copy">
+      <div class="hero-intro">
       <h1>Walk into the room already knowing her story.</h1>
       <p class="lede">BriefedMD reads a new patient's outside records, all 212 faxed pages of them, and writes one page in your note style. Every line links to the page it came from.</p>
-      <div class="hero-actions">
-        <a class="btn btn-ink js-demo" href="#demo">Request a demo</a>
-        <a class="link-quiet" href="#sources">See how a line finds its page</a>
+      <div class="hero-actions"><a class="btn btn-ink btn-see js-see" href="#top">See it in action<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v11"/><path d="M2.5 9 7 13.5 11.5 9"/></svg></a></div>
       </div>
       <ol class="steps" aria-label="What happens to the packet">
         <li class="step is-on"><span class="step-n">212</span><span class="step-t">pages arrive by fax: pathology, imaging, outside notes, labs, a handwritten nursing note.</span></li>
@@ -56,24 +55,23 @@
 </section>
 
 <!-- 2. Every line has a page behind it -->
-<section class="sources" id="sources">
+<section class="sources sample" id="sources">
   <div class="wrap">
     <div class="sec-head">
       <h2>Every line has a page behind it.</h2>
-      <p>Choose any line of Maria's brief. The page it came from opens beside it, with the passage marked, so you can check it in a glance instead of hunting through the packet.</p>
+      <p>A short sample of Maria's note. Each line is tied to the exact passage on the faxed page it came from, so you can check it in a glance instead of hunting through the packet. BriefedMD writes in the structure your practice already uses.</p>
     </div>
-    <div class="style-switch" role="group" aria-label="Note style">
-      <span class="style-label" id="styleLabel">Write it in my style:</span>
-      <button type="button" class="seg is-on" data-style="lines" aria-pressed="true">Problem list</button>
-      <button type="button" class="seg" data-style="prose" aria-pressed="false">Narrative</button>
-    </div>
-    <div class="trace" id="trace">
-      <article class="brief brief-lg" id="briefLg" aria-label="Sample brief for Maria Delgado"></article>
-      <figure class="source" id="sourcePanel" aria-live="polite">
+    <div class="web" id="web">
+      <div class="web-note">
+        <article class="brief brief-lg" id="briefLg" aria-label="Sample note for Maria Delgado"></article>
+        <a class="btn btn-line btn-full" href="note.html">See the full sample note</a>
+      </div>
+      <div class="web-pages" id="webPages" aria-label="Source pages from the faxed packet"></div>
+      <svg class="web-threads" id="webThreads" aria-hidden="true"></svg>
+      <figure class="source" id="sourcePanel" aria-live="polite"><div class="src-in">
         <figcaption class="source-cap"><span id="sourceTitle">Surgical pathology report</span><span class="source-p" id="sourcePage">p. 1 of 212</span></figcaption>
         <div class="source-sheet" id="sourceSheet"></div>
-      </figure>
-      <svg class="thread" id="thread" aria-hidden="true"><path id="threadPath" d=""/><circle id="threadA" r="4"/><circle id="threadB" r="4"/></svg>
+      </div></figure>
     </div>
   </div>
 </section>
@@ -193,7 +191,6 @@
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
