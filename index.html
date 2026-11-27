@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>BriefedMD | Walk in already briefed</title>
+<meta name="description" content="BriefedMD reads a new oncology patient's outside records and writes one source-linked page in your note style. Concept preview.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_16.png">
+<link rel="apple-touch-icon" href="assets/briefedmd_app_icon_1024.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#top" aria-label="BriefedMD home"><img src="assets/briefedmd_logo.svg" alt="BriefedMD" width="151" height="54"></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#sources">Sources</a>
+    <a href="#review">Nurse review</a>
+    <a href="#questions">Your questions</a>
+    <a href="#rules">Ground rules</a>
+  </nav>
+  <a class="btn btn-ink btn-sm js-demo" href="#demo">Request a demo</a>
+</header>
+
+<main id="main">
+
+<!-- 1. The heap becomes a page (pinned scroll story) -->
+<section class="hero" id="top" aria-label="From a faxed packet to one page">
+  <div class="hero-pin">
+    <div class="hero-copy">
+      <h1>Walk into the room already knowing her story.</h1>
+      <p class="lede">BriefedMD reads a new patient's outside records, all 212 faxed pages of them, and writes one page in your note style. Every line links to the page it came from.</p>
+      <div class="hero-actions">
+        <a class="btn btn-ink js-demo" href="#demo">Request a demo</a>
+        <a class="link-quiet" href="#sources">See how a line finds its page</a>
+      </div>
+      <ol class="steps" aria-label="What happens to the packet">
+        <li class="step is-on"><span class="step-n">212</span><span class="step-t">pages arrive by fax: pathology, imaging, outside notes, labs, a handwritten nursing note.</span></li>
+        <li class="step"><span class="step-n">418</span><span class="step-t">findings pulled out, each one tied to the page it came from.</span></li>
+        <li class="step"><span class="step-n">3</span><span class="step-t">unclear readings set aside for your nurse to confirm.</span></li>
+        <li class="step"><span class="step-n">1</span><span class="step-t">page, written the way you write your notes.</span></li>
+      </ol>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="stage-inner" id="stageInner"></div>
+    </div>
+    <p class="stage-note">Concept preview. Maria Delgado and her records are made up.</p>
+  </div>
+</section>
+
+<!-- 2. Every line has a page behind it -->
+<section class="sources" id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Every line has a page behind it.</h2>
+      <p>Choose any line of Maria's brief. The page it came from opens beside it, with the passage marked, so you can check it in a glance instead of hunting through the packet.</p>
+    </div>
+    <div class="style-switch" role="group" aria-label="Note style">
+      <span class="style-label" id="styleLabel">Write it in my style:</span>
+      <button type="button" class="seg is-on" data-style="lines" aria-pressed="true">Problem list</button>
+      <button type="button" class="seg" data-style="prose" aria-pressed="false">Narrative</button>
+    </div>
+    <div class="trace" id="trace">
+      <article class="brief brief-lg" id="briefLg" aria-label="Sample brief for Maria Delgado"></article>
+      <figure class="source" id="sourcePanel" aria-live="polite">
+        <figcaption class="source-cap"><span id="sourceTitle">Surgical pathology report</span><span class="source-p" id="sourcePage">p. 1 of 212</span></figcaption>
+        <div class="source-sheet" id="sourceSheet"></div>
+      </figure>
+      <svg class="thread" id="thread" aria-hidden="true"><path id="threadPath" d=""/><circle id="threadA" r="4"/><circle id="threadB" r="4"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Nurse review queue -->
+<section class="review" id="review">
+  <div class="wrap review-grid">
+    <div class="sec-head">
+      <h2>Your nurse reads three snippets, not 212 pages.</h2>
+      <p>Handwriting and faint faxes are where reading goes wrong. When a reading is uncertain, BriefedMD doesn't fill it in. It cuts out just that snippet and asks a person.</p>
+      <p class="queue-count" id="queueCount" aria-live="polite"><strong>3</strong> waiting for review</p>
+    </div>
+    <div class="queue" id="queue">
+      <div class="snip" data-id="1">
+        <div class="snip-scan scan-hand"><img src="assets/hand_ai.png" alt="Handwritten note: hold AI if CA 27-29 rises" width="560" height="104"></div>
+        <div class="snip-body">
+          <p class="snip-read">Read as <q>hold AI if CA 27-29 rises</q></p>
+          <p class="snip-meta">Handwritten nursing note, p. 212. Read with 62% confidence.</p>
+        </div>
+        <div class="snip-acts"><button type="button" class="btn btn-ok js-confirm">Confirm</button><button type="button" class="btn btn-line js-fix">Correct it</button></div>
+      </div>
+      <div class="snip" data-id="2">
+        <div class="snip-scan scan-hand"><img src="assets/hand_hip.png" alt="Handwritten note: pt reports L hip pain since Aug" width="640" height="104"></div>
+        <div class="snip-body">
+          <p class="snip-read">Read as <q>pt reports L hip pain since Aug</q></p>
+          <p class="snip-meta">Handwritten triage note, p. 198. Read with 58% confidence.</p>
+        </div>
+        <div class="snip-acts"><button type="button" class="btn btn-ok js-confirm">Confirm</button><button type="button" class="btn btn-line js-fix">Correct it</button></div>
+      </div>
+      <div class="snip" data-id="3">
+        <div class="snip-scan scan-faint"><span>Ki-67 proliferation index: 18%</span></div>
+        <div class="snip-body">
+          <p class="snip-read">Read as <q>Ki-67 18%</q></p>
+          <p class="snip-meta">Faint fax of the pathology addendum, p. 3. Read with 71% confidence.</p>
+        </div>
+        <div class="snip-acts"><button type="button" class="btn btn-ok js-confirm">Confirm</button><button type="button" class="btn btn-line js-fix">Correct it</button></div>
+      </div>
+      <p class="queue-done" id="queueDone" hidden>All three confirmed. The brief is ready for the doctor to review and sign.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Practice questions -->
+<section class="questions" id="questions">
+  <div class="wrap q-grid">
+    <div class="sec-head">
+      <h2>Your practice asks the questions. Every answer shows its page.</h2>
+      <p>Each practice keeps its own list of what it needs before a first visit. When the records don't answer one, the brief says so plainly, so your coordinator knows exactly what to request before the patient arrives.</p>
+    </div>
+    <div class="qform" aria-label="Sample intake questions">
+      <p class="qform-title">New patient questions, set by your practice</p>
+      <ul class="qlist">
+        <li><span class="q">Last line of therapy?</span><span class="a">Anastrozole 1 mg daily, started 06/2024</span><button type="button" class="tag js-goto" data-src="therapy">p. 38</button></li>
+        <li><span class="q">Metastatic sites on most recent imaging?</span><span class="a">Lytic L2, right iliac, T9 on PET/CT</span><button type="button" class="tag js-goto" data-src="pet">p. 4</button></li>
+        <li><span class="q">Receptor status?</span><span class="a">ER 95% / PR 60% / HER2 1+</span><button type="button" class="tag js-goto" data-src="path1">p. 1</button></li>
+        <li><span class="q">Tumor marker trend?</span><span class="a">CA 27-29 rising: 31, 62, 74</span><button type="button" class="tag js-goto" data-src="labs">p. 6</button></li>
+        <li class="missing"><span class="q">Germline testing done?</span><span class="a">Not found in the records</span><button type="button" class="btn btn-amber btn-xs js-request" aria-pressed="false">Add to records request</button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. The room (signature) -->
+<section class="room" id="room" aria-label="Exam room 3">
+  <div class="room-pin">
+    <div class="room-photo" role="img" aria-label="A quiet clinic corridor, tinted navy"></div>
+    <div class="room-veil"></div>
+    <div class="room-copy">
+      <p class="room-time">8:40 a.m. Exam room 3.</p>
+      <h2>You knock already briefed.</h2>
+      <p>You know what her last oncologist tried, what the PET showed, and which record is still on its way. When she starts telling her story, you're already following it.</p>
+    </div>
+    <div class="door" aria-hidden="true">
+      <div class="door-plate"><span class="plate-n">3</span><span class="plate-t">Exam</span></div>
+      <div class="holder">
+        <div class="holder-back"></div>
+        <div class="holder-page" id="holderPage"></div>
+        <div class="holder-front"></div>
+      </div>
+      <div class="door-handle"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Ground rules -->
+<section class="rules" id="rules">
+  <div class="wrap">
+    <h2 class="rules-h">What it will and won't do</h2>
+    <div class="rules-sheet">
+      <div class="rule"><h3>It listens to nothing.</h3><p>No microphone, no recording, no transcript. It reads the records your practice already received.</p></div>
+      <div class="rule"><h3>It points. It doesn't diagnose.</h3><p>Every line is lifted from a page and says which one. The clinical judgment stays with you.</p></div>
+      <div class="rule"><h3>Nothing goes in the chart unsigned.</h3><p>A clinician reviews and signs every brief before anyone relies on it.</p></div>
+      <div class="signline"><span class="sig-line"></span><span class="sig-cap">Reviewed and signed by the treating clinician</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CTA -->
+<section class="cta" id="demo">
+  <div class="wrap cta-inner">
+    <img class="cta-mark" src="assets/briefedmd_symbol.svg" alt="" width="60" height="80">
+    <h2>See a packet become a page.</h2>
+    <p>We'll walk through a sample packet like Maria's, from the fax to the signed brief, and talk about the questions your practice would want answered.</p>
+    <a class="btn btn-ink btn-lg js-demo" href="#demo">Request a demo</a>
+    <p class="fine">BriefedMD is a concept preview. The patient, records and numbers shown are made up for illustration.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <img src="assets/briefedmd_logo_on_dark.svg" alt="BriefedMD" width="134" height="48">
+    <p>One sourced page for every new oncology patient.</p>
+    <a class="js-demo js-mail-text" href="#demo">hello@briefedmd.example</a>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
